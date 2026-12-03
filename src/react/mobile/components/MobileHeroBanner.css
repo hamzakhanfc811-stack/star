@@ -1,0 +1,127 @@
+
+.mobile-hero-banner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  padding-bottom: 0;
+}
+
+.mobile-hero-track {
+  display: flex;
+  width: 100%;
+  transition: transform 320ms ease;
+  will-change: transform;
+  touch-action: pan-y;
+}
+
+.mobile-hero-slide {
+  position: relative;
+  min-width: 100%;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f3f3f3;
+}
+
+.mobile-hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mobile-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.02) 20%,
+    rgba(0, 0, 0, 0.58) 100%
+  );
+}
+
+.mobile-hero-copy {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 17px;
+  z-index: 1;
+  color: #ffffff;
+}
+
+.mobile-hero-label {
+  display: inline-flex;
+  margin-bottom: 4px;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mobile-hero-copy h2 {
+  margin: 0 0 3px;
+  font-size: clamp(1.05rem, 4vw, 1.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.mobile-hero-copy p {
+  margin: 0;
+  max-width: 75%;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.mobile-hero-copy button {
+  appearance: none;
+  border: none;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 5px 10px;
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 0.66rem;
+}
+
+.mobile-hero-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.mobile-hero-dot {
+  appearance: none;
+  border: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 0;
+}
+
+.mobile-hero-dot.is-active {
+  width: 14px;
+  border-radius: 5px;
+  background: #ffffff;
+}
+
+@media (max-width: 360px) {
+  .mobile-hero-slide {
+    height: 140px;
+  }
+}

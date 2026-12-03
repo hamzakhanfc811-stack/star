@@ -1,0 +1,655 @@
+
+/* =========================================
+   STAR SUBSCRIPTIONS
+========================================= */
+
+.star-subscriptions-page {
+  width: 100%;
+  min-height: calc(100vh - var(--header-height, 0px));
+  padding: 30px 24px 70px;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.star-subscriptions-container {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.star-sub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.star-sub-header h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.star-sub-header p {
+  margin: 8px 0 0;
+  color: var(--secondary-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.star-sub-header-count {
+  min-width: 105px;
+  padding: 12px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  text-align: center;
+  background: var(--card-bg, transparent);
+}
+
+.star-sub-header-count span {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.star-sub-header-count small {
+  color: var(--secondary-text);
+  font-size: 11px;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.star-sub-creators-section,
+.star-sub-discover-section,
+.star-sub-feed-section {
+  margin-bottom: 38px;
+}
+
+.star-sub-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.star-sub-section-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.star-sub-section-heading p {
+  margin: 5px 0 0;
+  color: var(--secondary-text);
+  font-size: 13px;
+}
+
+.star-sub-section-heading > span {
+  color: var(--secondary-text);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   CREATOR AVATAR
+========================================= */
+
+.star-sub-avatar {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--hover-color, #e8e8e8);
+  color: var(--text-color);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.star-sub-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.star-sub-avatar.small {
+  width: 42px;
+  height: 42px;
+  font-size: 14px;
+}
+
+/* =========================================
+   SUBSCRIBED CREATOR STRIP
+========================================= */
+
+.star-sub-creator-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+  padding: 8px 2px 15px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.star-sub-creator {
+  width: 112px;
+  min-width: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 5px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.star-sub-creator:hover {
+  background: var(--hover-color);
+  border-color: var(--border-color);
+}
+
+.star-sub-creator strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.star-sub-creator span {
+  color: var(--secondary-text);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.star-sub-search {
+  width: min(420px, 100%);
+  height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 0 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--card-bg, transparent);
+}
+
+.star-sub-search > span {
+  color: var(--secondary-text);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.star-sub-search input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  font-size: 13px;
+}
+
+.star-sub-search input::placeholder {
+  color: var(--secondary-text);
+}
+
+/* =========================================
+   DISCOVER CREATOR CARDS
+========================================= */
+
+.star-sub-discover-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.star-discover-card {
+  min-width: 0;
+  min-height: 108px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--card-bg, transparent);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.star-discover-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-color, #64748b);
+  background: var(--hover-color);
+}
+
+.star-discover-card .star-sub-avatar {
+  width: 58px;
+  height: 58px;
+}
+
+.star-discover-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.star-discover-info h3 {
+  margin: 0 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.star-discover-info p {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: 11px;
+}
+
+.star-subscribe-btn {
+  min-height: 35px;
+  flex: 0 0 auto;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--text-color);
+  color: var(--bg-color);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.star-subscribe-btn:hover {
+  opacity: 0.85;
+}
+
+.star-subscribe-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.star-subscribe-btn.subscribed {
+  border-color: var(--border-color);
+  background: var(--hover-color);
+  color: var(--text-color);
+}
+
+/* =========================================
+   FILTER BUTTONS
+========================================= */
+
+.star-sub-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.star-sub-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.star-sub-filters button {
+  min-height: 35px;
+  flex: 0 0 auto;
+  padding: 0 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--secondary-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.star-sub-filters button:hover {
+  background: var(--hover-color);
+  color: var(--text-color);
+}
+
+.star-sub-filters button.active {
+  background: var(--text-color);
+  border-color: var(--text-color);
+  color: var(--bg-color);
+}
+
+/* =========================================
+   VIDEO GRID
+========================================= */
+
+.star-sub-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 17px;
+}
+
+.star-sub-video {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.star-sub-video-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: var(--hover-color);
+  cursor: pointer;
+}
+
+.star-sub-video-thumb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.star-sub-video-thumb:hover img {
+  transform: scale(1.035);
+}
+
+.star-sub-video-thumb:disabled {
+  cursor: default;
+}
+
+.star-sub-no-thumbnail {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-text);
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.star-sub-video-details {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding-top: 12px;
+}
+
+.star-sub-video-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.star-sub-video-text h3 {
+  margin: 0 0 7px;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -line-clamp: 2;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.star-sub-video-text p {
+  margin: 0 0 5px;
+  color: var(--secondary-text);
+  font-size: 12px;
+}
+
+.star-sub-video-text > span {
+  color: var(--secondary-text);
+  font-size: 11px;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.star-sub-empty-videos,
+.star-sub-no-creators {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 190px;
+  padding: 30px 20px;
+  border: 1px dashed var(--border-color);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.star-sub-empty-videos h3 {
+  margin: 12px 0 5px;
+  font-size: 17px;
+}
+
+.star-sub-empty-videos p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.star-sub-empty-icon {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 17px;
+  background: var(--hover-color);
+  color: var(--secondary-text);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.star-sub-no-creators {
+  min-height: 100px;
+  color: var(--secondary-text);
+  font-size: 13px;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.star-sub-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 13px 15px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444;
+  font-size: 13px;
+}
+
+.star-sub-error button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.star-sub-loading {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: var(--secondary-text);
+  font-size: 13px;
+}
+
+.star-sub-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--text-color);
+  border-radius: 50%;
+  animation: star-sub-spin 0.8s linear infinite;
+}
+
+@keyframes star-sub-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 950px) {
+  .star-sub-discover-grid,
+  .star-sub-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .star-subscriptions-page {
+    padding: 25px 18px 60px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .star-subscriptions-page {
+    padding: 21px 13px 45px;
+  }
+
+  .star-sub-header {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .star-sub-header h1 {
+    font-size: 24px;
+  }
+
+  .star-sub-header p {
+    font-size: 12px;
+  }
+
+  .star-sub-header-count {
+    min-width: 75px;
+    padding: 9px 11px;
+  }
+
+  .star-sub-header-count span {
+    font-size: 18px;
+  }
+
+  .star-sub-section-heading h2 {
+    font-size: 17px;
+  }
+
+  .star-sub-discover-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .star-discover-card {
+    min-height: 92px;
+    padding: 11px;
+    gap: 10px;
+  }
+
+  .star-discover-card .star-sub-avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .star-subscribe-btn {
+    min-height: 34px;
+    padding: 0 10px;
+  }
+
+  .star-sub-video-grid {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .star-sub-creator-strip {
+    gap: 13px;
+  }
+
+  .star-sub-creator {
+    width: 90px;
+    min-width: 90px;
+  }
+
+  .star-sub-creator .star-sub-avatar {
+    width: 58px;
+    height: 58px;
+  }
+
+  .star-sub-creators-section,
+  .star-sub-discover-section,
+  .star-sub-feed-section {
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 360px) {
+  .star-subscriptions-page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .star-sub-header h1 {
+    font-size: 21px;
+  }
+
+  .star-discover-info h3 {
+    font-size: 12px;
+  }
+}

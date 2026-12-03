@@ -1,0 +1,113 @@
+.mobile-search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px 0 10px;
+  border-radius: 18px;
+  background: var(--hover-color);
+  border: 1px solid var(--border-color);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.mobile-search-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-text);
+  flex-shrink: 0;
+}
+
+.mobile-search-bar input {
+  appearance: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.mobile-search-bar input::placeholder {
+  color: var(--secondary-text);
+}
+
+.mobile-search-submit {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.mobile-search-voice {
+  appearance: none;
+  border: none;
+  background: var(--surface-color);
+  color: var(--text-color);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.mobile-search-voice:hover {
+  transform: translateY(-1px);
+}
+
+.mobile-search-voice.is-listening {
+  background: rgba(14, 165, 233, 0.18);
+  color: var(--text-color);
+}
+
+.mobile-search-voice.is-unsupported {
+  background: rgba(251, 146, 60, 0.18);
+  color: #7c2d12;
+}
+
+.mobile-search-clear {
+  appearance: none;
+  border: none;
+  background: var(--surface-color);
+  color: var(--text-color);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.mobile-search-status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.5rem;
+  color: #8b5c1b;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

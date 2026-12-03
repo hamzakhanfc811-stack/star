@@ -1,0 +1,73 @@
+.mobile-video-feed {
+  margin-top: 18px;
+  background: transparent;
+}
+
+.mobile-video-list {
+  display: grid;
+  gap: 18px;
+}
+
+.mobile-feed-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 14px;
+  background: var(--surface-color);
+  border: 1px dashed var(--border-color);
+  color: var(--secondary-text);
+  font-size: 0.9rem;
+}
+
+.mobile-feed-empty p {
+  margin: 0;
+}
+
+.mobile-feed-empty button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text-color);
+  color: var(--bg-color);
+  font: inherit;
+  font-weight: 650;
+}
+
+.mobile-video-skeletons {
+  display: grid;
+  gap: 16px;
+}
+
+.mobile-video-skeleton {
+  display: grid;
+  gap: 10px;
+}
+
+.mobile-skel-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--hover-color) 25%, var(--surface-color) 50%, var(--hover-color) 75%);
+  background-size: 200% 100%;
+  animation: mobilePulse 1.2s ease-in-out infinite;
+}
+
+.mobile-skel-lines {
+  display: block;
+  width: 100%;
+  height: 56px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--hover-color) 25%, var(--surface-color) 50%, var(--hover-color) 75%);
+  background-size: 200% 100%;
+  animation: mobilePulse 1.2s ease-in-out infinite;
+}
+
+@keyframes mobilePulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

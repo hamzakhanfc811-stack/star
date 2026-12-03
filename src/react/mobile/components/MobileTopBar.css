@@ -1,0 +1,56 @@
+.mobile-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 12px 14px 10px;
+  background: var(--surface-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mobile-topbar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-topbar-action {
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--hover-color);
+  color: var(--text-color);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+
+.mobile-topbar-avatar {
+  background: var(--hover-color);
+  color: var(--text-color);
+  overflow: hidden;
+  position: relative;
+  border-radius: 50%;
+}
+
+.mobile-topbar-avatar-image,
+.mobile-topbar-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mobile-topbar-avatar-fallback {
+  background: var(--hover-color);
+  color: var(--text-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+}

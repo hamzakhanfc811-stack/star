@@ -1,0 +1,14 @@
+:root {
+  --mobile-shell-bg: #f5f7fb;
+  --mobile-panel-bg: rgba(255, 255, 255, 0.8);
+  --mobile-card-bg: #ffffff;
+  --mobile-surface-strong: #0b1220;
+  --mobile-surface-soft: #e9eef9;
+  --mobile-text: #0f172a;
+  --mobile-text-soft: #5d6b82;
+  --mobile-border: rgba(148, 163, 184, 0.2);
+  --mobile-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
+  --mobile-accent: #4f46e5;
+  --mobile-accent-soft: #eef3ff;
+  --mobile-success: #34d399;
+}

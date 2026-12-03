@@ -1,0 +1,2177 @@
+/* =========================================================
+   STAR PREMIUM HEADER
+========================================================= */
+
+.star-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  width: 100%;
+  height: 72px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 24px;
+
+  background: var(--surface-color);
+  color: var(--text-color);
+
+  border-bottom: 1px solid var(--border-color);
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* =========================================================
+   LEFT
+========================================================= */
+
+.star-header-left {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+/* =========================================================
+   MENU
+========================================================= */
+
+.star-menu-btn {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: var(--text-color);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.star-menu-btn:hover {
+  background: var(--hover-color);
+}
+
+.star-menu-btn:active {
+  transform: scale(0.93);
+}
+
+/* =========================================================
+   STAR BRAND
+========================================================= */
+
+.star-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 0;
+
+  padding: 0;
+
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.star-brand-mark {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--text-color) 0%,
+      var(--text-color) 52%,
+      var(--text-color) 100%
+    );
+
+  box-shadow:
+    0 5px 18px
+      rgba(127, 127, 127, 0.16),
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.30);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.star-brand:hover .star-brand-mark {
+  transform:
+    translateY(-1px)
+    scale(1.02);
+
+  box-shadow:
+    0 8px 24px
+      rgba(127, 127, 127, 0.16),
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.32);
+}
+
+.star-brand-star {
+  color: #ffffff;
+
+  font-size: 21px;
+
+  line-height: 1;
+
+  text-shadow:
+    0 1px 3px
+      rgba(0, 0, 0, 0.18);
+}
+
+.star-brand-text {
+  color: var(--text-color);
+
+  font-size: clamp(1.7rem, 1.5rem + 0.8vw, 2.1rem);
+
+  line-height: 1;
+
+  font-weight: 850;
+
+  letter-spacing: -1.1px;
+}
+
+/* =========================================================
+   SEARCH WRAPPER
+========================================================= */
+
+.star-search-wrapper {
+  position: relative;
+
+  flex: 0 1 520px;
+
+  width: 520px;
+
+  max-width: 44vw;
+
+  margin-left: auto;
+  margin-right: 10px;
+}
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.star-search {
+  width: 100%;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+
+  border: 1px solid var(--border-color);
+
+  border-radius: 23px;
+
+  background: var(--bg-color);
+
+  overflow: hidden;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.star-search:focus-within {
+  border-color:
+    rgba(127, 127, 127, 0.16);
+
+  box-shadow:
+    0 0 0 3px
+      rgba(127, 127, 127, 0.16);
+}
+
+.star-search input {
+  flex: 1;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+
+  padding: 0 17px;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+
+  color: var(--text-color);
+
+  font-size: 14px;
+}
+
+.star-search input::placeholder {
+  color: var(--secondary-text);
+
+  opacity: 0.9;
+}
+
+.star-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* =========================================================
+   SEARCH CLEAR
+========================================================= */
+
+.star-search-clear {
+  width: 38px;
+  height: 100%;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--secondary-text);
+
+  cursor: pointer;
+
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.star-search-clear:hover {
+  color: var(--text-color);
+
+  background:
+    var(--hover-color);
+}
+
+/* =========================================================
+   SEARCH BUTTON
+========================================================= */
+
+.star-search-btn {
+  width: 56px;
+  height: 100%;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-left:
+    1px solid var(--border-color);
+
+  background: transparent;
+
+  color: var(--text-color);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.star-search-btn:hover {
+  background:
+    var(--hover-color);
+
+  color: var(--text-color);
+}
+
+/* =========================================================
+   SEARCH SUGGESTIONS
+========================================================= */
+
+.star-search-suggestions {
+  position: absolute;
+
+  top: calc(100% + 8px);
+
+  left: 0;
+  right: 0;
+
+  z-index: 1500;
+
+  max-height:
+    min(560px, calc(100vh - 95px));
+
+  overflow-y: auto;
+
+  padding: 8px;
+
+  border:
+    1px solid var(--border-color);
+
+  border-radius: 17px;
+
+  background:
+    var(--surface-color);
+
+  box-shadow:
+    0 20px 60px
+      rgba(0, 0, 0, 0.20);
+
+  animation:
+    starSearchSuggestionsOpen
+    0.16s
+    ease;
+
+  scrollbar-width: thin;
+}
+
+.star-search-suggestions::-webkit-scrollbar {
+  width: 6px;
+}
+
+.star-search-suggestions::-webkit-scrollbar-thumb {
+  background:
+    var(--border-color);
+
+  border-radius: 10px;
+}
+
+@keyframes starSearchSuggestionsOpen {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(-6px)
+      scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+/* =========================================================
+   SUGGESTION SECTION
+========================================================= */
+
+.star-suggestion-section {
+  padding: 4px 0;
+}
+
+.star-suggestion-section
++ .star-suggestion-section {
+  margin-top: 5px;
+
+  padding-top: 9px;
+
+  border-top:
+    1px solid var(--border-color);
+}
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.star-suggestion-heading {
+  min-height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 10px;
+}
+
+.star-suggestion-heading-title {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--secondary-text);
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.35px;
+
+  text-transform: uppercase;
+}
+
+.star-suggestion-heading-title svg {
+  width: 16px;
+  height: 16px;
+
+  color: var(--text-color);
+}
+
+.star-suggestion-heading > button {
+  border: 0;
+
+  background: transparent;
+
+  color: var(--text-color);
+
+  font-size: 11px;
+
+  font-weight: 750;
+
+  cursor: pointer;
+}
+
+.star-suggestion-heading > button:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   SUGGESTION ITEM
+========================================================= */
+
+.star-suggestion-item {
+  width: 100%;
+
+  min-height: 45px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 0 10px;
+
+  border: 0;
+
+  border-radius: 10px;
+
+  background: transparent;
+
+  color: var(--text-color);
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.star-suggestion-item:hover,
+.star-suggestion-item.is-selected {
+  background:
+    var(--hover-color);
+}
+
+.star-suggestion-icon {
+  width: 24px;
+  height: 24px;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--secondary-text);
+
+  transition:
+    color 0.15s ease;
+}
+
+.star-suggestion-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.star-suggestion-item:hover
+.star-suggestion-icon,
+.star-suggestion-item.is-selected
+.star-suggestion-icon {
+  color: var(--text-color);
+}
+
+.star-suggestion-text {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color: var(--text-color);
+
+  font-size: 13px;
+
+  font-weight: 550;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   REMOVE RECENT
+========================================================= */
+
+.star-suggestion-remove {
+  width: 29px;
+  height: 29px;
+
+  margin-left: auto;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: var(--secondary-text);
+
+  font-size: 19px;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.star-suggestion-remove:hover {
+  background:
+    var(--hover-color);
+
+  color: var(--text-color);
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.star-suggestion-loading {
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 0 10px;
+
+  color: var(--secondary-text);
+
+  font-size: 12px;
+}
+
+.star-suggestion-loading span {
+  width: 15px;
+  height: 15px;
+
+  flex: 0 0 auto;
+
+  border:
+    2px solid var(--border-color);
+
+  border-top-color:
+    var(--text-color);
+
+  border-radius: 50%;
+
+  animation:
+    starSuggestionSpin
+    0.7s
+    linear
+    infinite;
+}
+
+@keyframes starSuggestionSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   EMPTY DISCOVERY
+========================================================= */
+
+.star-trending-empty {
+  padding: 13px 10px;
+
+  color: var(--secondary-text);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+/* =========================================================
+   VOICE SEARCH
+========================================================= */
+
+.star-voice-btn {
+  width: 42px;
+  height: 42px;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-right: auto;
+
+  border-radius: 50%;
+
+  background:
+    var(--hover-color);
+
+  color: var(--text-color);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.star-voice-btn:hover {
+  background:
+    rgba(127, 127, 127, 0.16);
+
+  color: var(--text-color);
+}
+
+.star-voice-btn:active {
+  transform: scale(0.93);
+}
+
+.star-voice-btn.is-listening {
+  background:
+    rgba(127, 127, 127, 0.16);
+
+  color: var(--text-color);
+
+  box-shadow:
+    0 0 0 4px
+      rgba(127, 127, 127, 0.16);
+}
+
+/* =========================================================
+   RIGHT ACTIONS
+========================================================= */
+
+.star-header-actions {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+}
+
+/* =========================================================
+   SIGN IN
+========================================================= */
+
+.star-signin-btn {
+  min-width: 76px;
+  height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 15px;
+
+  border:
+    1px solid var(--border-color);
+
+  border-radius: 20px;
+
+  background: transparent;
+
+  color: var(--text-color);
+
+  font-size: 13px;
+
+  font-weight: 750;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.star-signin-btn:hover {
+  border-color:
+    rgba(127, 127, 127, 0.16);
+
+  background:
+    rgba(127, 127, 127, 0.16);
+
+  color: var(--text-color);
+
+  box-shadow:
+    0 4px 14px
+      rgba(127, 127, 127, 0.16);
+}
+
+.star-signin-btn:active {
+  transform: scale(0.96);
+}
+
+/* =========================================================
+   CREATE
+========================================================= */
+
+.star-create-btn {
+  height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 0 15px;
+
+  border:
+    1px solid
+      rgba(127, 127, 127, 0.16);
+
+  border-radius: 20px;
+
+  background:
+    rgba(127, 127, 127, 0.16);
+
+  color: var(--text-color);
+
+  font-size: 13px;
+
+  font-weight: 750;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.star-create-btn svg {
+  flex: 0 0 auto;
+
+  color: var(--text-color);
+}
+
+.star-create-btn:hover {
+  background:
+    rgba(127, 127, 127, 0.16);
+
+  border-color:
+    rgba(127, 127, 127, 0.16);
+
+  color: var(--text-color);
+
+  box-shadow:
+    0 5px 18px
+      rgba(127, 127, 127, 0.16);
+}
+
+.star-create-btn:active {
+  transform: scale(0.96);
+}
+
+/* =========================================================
+   MOBILE SEARCH BUTTON
+========================================================= */
+
+.star-mobile-search {
+  display: none;
+
+  width: 42px;
+  height: 42px;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: var(--text-color);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.star-mobile-search:hover {
+  background:
+    var(--hover-color);
+
+  color: var(--text-color);
+}
+
+.star-mobile-search:active {
+  transform: scale(0.93);
+}
+
+/* =========================================================
+   NOTIFICATIONS
+========================================================= */
+
+.star-notification-wrapper {
+  position: relative;
+}
+
+.star-action-btn {
+  position: relative;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: var(--text-color);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.star-action-btn:hover {
+  background:
+    var(--hover-color);
+
+  color: var(--text-color);
+}
+
+.star-action-btn:active {
+  transform: scale(0.93);
+}
+
+.star-notification-dot {
+  position: absolute;
+
+  top: 7px;
+  right: 7px;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #e53935;
+
+  border:
+    2px solid
+      var(--surface-color);
+
+  box-sizing: content-box;
+}
+
+/* =========================================================
+   NOTIFICATION PANEL
+========================================================= */
+
+.star-notification-panel {
+  position: absolute;
+
+  top: 51px;
+  right: -8px;
+
+  width: 350px;
+
+  max-width:
+    calc(100vw - 24px);
+
+  overflow: hidden;
+
+  border:
+    1px solid var(--border-color);
+
+  border-radius: 18px;
+
+  background:
+    var(--surface-color);
+
+  box-shadow:
+    0 20px 60px
+      rgba(0, 0, 0, 0.18);
+
+  animation:
+    starNotificationOpen
+    0.18s
+    ease;
+}
+
+@keyframes starNotificationOpen {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(-7px)
+      scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+.star-notification-header {
+  min-height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 15px 0 18px;
+
+  border-bottom:
+    1px solid var(--border-color);
+}
+
+.star-notification-header > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.star-notification-header strong {
+  color: var(--text-color);
+
+  font-size: 15px;
+
+  font-weight: 750;
+}
+
+.star-notification-header span {
+  color: var(--secondary-text);
+
+  font-size: 11px;
+}
+
+.star-notification-header button {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: var(--secondary-text);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.star-notification-header button:hover {
+  background:
+    var(--hover-color);
+
+  color: var(--text-color);
+}
+
+/* =========================================================
+   EMPTY NOTIFICATIONS
+========================================================= */
+
+.star-notification-empty {
+  min-height: 205px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 28px;
+
+  text-align: center;
+}
+
+.star-notification-empty-icon {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 13px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(127, 127, 127, 0.16);
+
+  color: var(--text-color);
+}
+
+.star-notification-empty strong {
+  color: var(--text-color);
+
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+.star-notification-empty p {
+  max-width: 245px;
+
+  margin-top: 7px;
+
+  color: var(--secondary-text);
+
+  font-size: 12px;
+
+  line-height: 1.55;
+}
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.star-profile-wrapper {
+  position: relative;
+}
+
+.star-profile-btn {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--text-color) 0%,
+      var(--text-color) 100%
+    );
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 13px
+      rgba(127, 127, 127, 0.18);
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.star-profile-btn:hover {
+  transform:
+    translateY(-1px);
+
+  box-shadow:
+    0 7px 18px
+      rgba(127, 127, 127, 0.18);
+}
+
+.star-profile-btn:active {
+  transform: scale(0.93);
+}
+
+/* =========================================================
+   PROFILE PANEL
+========================================================= */
+
+.star-profile-panel {
+  position: absolute;
+
+  top: 50px;
+  right: 0;
+
+  width: 285px;
+
+  padding: 10px;
+
+  border:
+    1px solid var(--border-color);
+
+  border-radius: 18px;
+
+  background:
+    var(--surface-color);
+
+  box-shadow:
+    0 20px 60px
+      rgba(0, 0, 0, 0.18);
+
+  animation:
+    starProfileOpen
+    0.18s
+    ease;
+}
+
+@keyframes starProfileOpen {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(-6px)
+      scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+/* =========================================================
+   PROFILE SUMMARY
+========================================================= */
+
+.star-profile-summary {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 10px;
+}
+
+.star-profile-large {
+  width: 48px;
+  height: 48px;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--text-color) 0%,
+      var(--text-color) 100%
+    );
+
+  color: #ffffff;
+
+  font-size: 17px;
+
+  font-weight: 700;
+}
+
+.star-profile-user {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.star-profile-user strong {
+  overflow: hidden;
+
+  color: var(--text-color);
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+}
+
+.star-profile-user span {
+  color: var(--secondary-text);
+
+  font-size: 11px;
+}
+
+.star-profile-divider {
+  height: 1px;
+
+  margin: 7px 4px;
+
+  background:
+    var(--border-color);
+}
+
+.star-profile-item {
+  width: 100%;
+
+  min-height: 43px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 0 11px;
+
+  border-radius: 10px;
+
+  color: var(--text-color);
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.star-profile-item svg {
+  flex: 0 0 auto;
+
+  color: var(--secondary-text);
+}
+
+.star-profile-item:hover {
+  background:
+    var(--hover-color);
+}
+
+.star-profile-item:hover svg {
+  color: var(--text-color);
+}
+
+.star-profile-account {
+  justify-content: space-between;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+  .star-header {
+    padding: 0 18px;
+  }
+
+  .star-search-wrapper {
+    width: 460px;
+
+    max-width: 40vw;
+  }
+
+  .star-brand-text {
+    font-size: 26px;
+  }
+}
+
+/* =========================================================
+   SMALL TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+  .star-header {
+    gap: 7px;
+  }
+
+  .star-header-left {
+    gap: 10px;
+  }
+
+  .star-search-wrapper {
+    width: 380px;
+
+    max-width: 35vw;
+  }
+
+  .star-voice-btn {
+    margin-right: 4px;
+  }
+
+  .star-create-btn,
+  .star-signin-btn {
+    height: 38px;
+
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .star-profile-panel {
+    right: -4px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+  .star-header {
+    height: 64px;
+
+    padding: 0 12px;
+
+    gap: 4px;
+  }
+
+  .star-menu-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .star-brand-mark {
+    width: 35px;
+    height: 35px;
+
+    border-radius: 10px;
+  }
+
+  .star-brand-star {
+    font-size: 18px;
+  }
+
+  .star-brand-text {
+    font-size: 23px;
+  }
+
+  /* =======================================================
+     MOBILE SEARCH WRAPPER
+  ======================================================= */
+
+  .star-search-wrapper {
+    position: fixed;
+
+    top: 7px;
+    left: 12px;
+    right: 12px;
+
+    z-index: 1200;
+
+    display: none;
+
+    width: auto;
+    max-width: none;
+
+    margin: 0;
+  }
+
+  .star-search-wrapper.is-open {
+    display: block;
+  }
+
+  /* =======================================================
+     MOBILE SEARCH BAR
+  ======================================================= */
+
+  .star-search {
+    position: relative;
+
+    width: 100%;
+
+    height: 50px;
+
+    margin: 0;
+
+    border-radius: 26px;
+
+    box-shadow:
+      0 10px 30px
+        rgba(0, 0, 0, 0.14);
+  }
+
+  /* =======================================================
+     MOBILE DROPDOWN
+  ======================================================= */
+
+  .star-search-suggestions {
+    top: calc(100% + 8px);
+
+    max-height:
+      calc(100vh - 75px);
+
+    border-radius: 16px;
+  }
+
+  /* =======================================================
+     VOICE
+  ======================================================= */
+
+  .star-voice-btn {
+    display: none;
+  }
+
+  /* =======================================================
+     MOBILE SEARCH BUTTON
+  ======================================================= */
+
+  .star-mobile-search {
+    display: flex;
+  }
+
+  .star-header-actions {
+    gap: 1px;
+  }
+
+  .star-action-btn,
+  .star-mobile-search {
+    width: 38px;
+    height: 38px;
+  }
+
+  .star-signin-btn,
+  .star-create-btn {
+    min-width: 0;
+
+    height: 36px;
+
+    padding: 0 11px;
+
+    border-radius: 18px;
+
+    font-size: 12px;
+  }
+
+  .star-create-btn {
+    gap: 5px;
+  }
+
+  .star-create-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .star-profile-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .star-notification-dot {
+    top: 5px;
+    right: 5px;
+  }
+
+  .star-notification-panel {
+    position: fixed;
+
+    top: 70px;
+
+    left: 12px;
+    right: 12px;
+
+    width: auto;
+
+    max-width: none;
+  }
+
+  .star-profile-panel {
+    position: fixed;
+
+    top: 70px;
+    right: 12px;
+
+    width: 285px;
+
+    max-width:
+      calc(100vw - 24px);
+  }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+  .star-brand-text {
+    display: none;
+  }
+
+  .star-header-left {
+    margin-right: auto;
+  }
+
+  .star-signin-btn,
+  .star-create-btn {
+    padding: 0 9px;
+  }
+
+  .star-create-btn span {
+    display: none;
+  }
+
+  .star-create-btn {
+    width: 36px;
+
+    padding: 0;
+
+    gap: 0;
+  }
+
+  .star-profile-panel {
+    left: 12px;
+    right: 12px;
+
+    width: auto;
+
+    max-width: none;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .star-brand-mark,
+  .star-menu-btn,
+  .star-search,
+  .star-voice-btn,
+  .star-action-btn,
+  .star-mobile-search,
+  .star-profile-btn,
+  .star-signin-btn,
+  .star-create-btn,
+  .star-notification-panel,
+  .star-profile-panel,
+  .star-search-suggestions {
+    transition: none;
+    animation: none;
+  }
+
+  .star-suggestion-loading span {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   VIEW ALL NOTIFICATIONS
+========================================================= */
+
+.star-notification-view-all {
+  width: calc(100% - 24px);
+
+  min-height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 12px 12px;
+
+  border-radius: 10px;
+
+  background:
+    var(--text-color);
+
+  color: var(--surface-color);
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.star-notification-view-all:hover {
+  opacity: 0.88;
+}
+
+.star-notification-view-all:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   HOME HERO OVERLAY HEADER
+   Header stays normal on all other pages.
+========================================================= */
+
+.star-header.star-header-home-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 1000;
+
+  background: transparent;
+
+  border-bottom-color: transparent;
+
+  color: #ffffff;
+
+  box-shadow: none;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    backdrop-filter 0.25s ease;
+}
+
+.star-header.star-header-home-overlay.is-sticky {
+  background-color: rgba(8, 8, 8, 0.94);
+}
+
+/* =========================================================
+   HOME OVERLAY - MENU
+========================================================= */
+
+.star-header-home-overlay .star-menu-btn {
+  color: #ffffff;
+}
+
+.star-header-home-overlay .star-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* =========================================================
+   HOME OVERLAY - BRAND
+========================================================= */
+
+.star-header-home-overlay .star-brand-text {
+  color: #ffffff;
+}
+
+/* Keep STAR gold mark visible */
+.star-header-home-overlay .star-brand-mark {
+  box-shadow:
+    0 5px 20px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+/* =========================================================
+   HOME OVERLAY - SEARCH
+========================================================= */
+
+.star-header-home-overlay .star-search {
+  background: rgba(0, 0, 0, 0.24);
+
+  border-color: rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.12);
+}
+
+.star-header-home-overlay .star-search:focus-within {
+  border-color: rgba(127, 127, 127, 0.16);
+
+  box-shadow:
+    0 0 0 3px rgba(127, 127, 127, 0.16),
+    0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+.star-header-home-overlay .star-search input {
+  color: #ffffff;
+}
+
+.star-header-home-overlay .star-search input::placeholder {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.star-header-home-overlay .star-search-btn {
+  color: #ffffff;
+
+  border-left-color:
+    rgba(255, 255, 255, 0.20);
+}
+
+.star-header-home-overlay .star-search-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+
+  color: var(--text-color);
+}
+
+.star-header-home-overlay .star-search-clear {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.star-header-home-overlay .star-search-clear:hover {
+  color: #ffffff;
+
+  background: rgba(255, 255, 255, 0.10);
+}
+
+/* =========================================================
+   HOME OVERLAY - VOICE
+========================================================= */
+
+.star-header-home-overlay .star-voice-btn {
+  background: rgba(0, 0, 0, 0.24);
+
+  color: #ffffff;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.star-header-home-overlay .star-voice-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+
+  color: var(--text-color);
+}
+
+/* =========================================================
+   HOME OVERLAY - RIGHT ACTIONS
+========================================================= */
+
+.star-header-home-overlay .star-action-btn,
+.star-header-home-overlay .star-mobile-search {
+  color: #ffffff;
+}
+
+.star-header-home-overlay .star-action-btn:hover,
+.star-header-home-overlay .star-mobile-search:hover {
+  background: rgba(255, 255, 255, 0.12);
+
+  color: var(--text-color);
+}
+
+/* =========================================================
+   HOME OVERLAY - CREATE
+========================================================= */
+
+.star-header-home-overlay .star-create-btn {
+  background: rgba(0, 0, 0, 0.24);
+
+  border-color: rgba(255, 255, 255, 0.30);
+
+  color: #ffffff;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.star-header-home-overlay .star-create-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+
+  border-color: rgba(127, 127, 127, 0.16);
+
+  color: var(--text-color);
+}
+
+/* =========================================================
+   HOME OVERLAY - SIGN IN
+========================================================= */
+
+.star-header-home-overlay .star-signin-btn {
+  background: rgba(0, 0, 0, 0.24);
+
+  border-color: rgba(255, 255, 255, 0.30);
+
+  color: #ffffff;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.star-header-home-overlay .star-signin-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+
+  border-color: rgba(127, 127, 127, 0.16);
+
+  color: var(--text-color);
+}
+
+/* =========================================================
+   HOME OVERLAY - NOTIFICATION DOT
+========================================================= */
+
+.star-header-home-overlay .star-notification-dot {
+  border-color: transparent;
+}
+
+/* =========================================================
+   SEARCH DROPDOWN + PANELS
+   These must stay solid/readable.
+========================================================= */
+
+.star-header-home-overlay .star-search-suggestions,
+.star-header-home-overlay .star-notification-panel,
+.star-header-home-overlay .star-profile-panel {
+  background: var(--surface-color);
+
+  color: var(--text-color);
+}
+
+/* =========================================================
+   MOBILE HOME OVERLAY
+========================================================= */
+
+@media (max-width: 650px) {
+  .star-header.star-header-home-overlay {
+    position: absolute;
+
+    background: transparent;
+
+    border-bottom-color: transparent;
+  }
+
+  .star-header-home-overlay .star-mobile-search {
+    color: #ffffff;
+  }
+
+  .star-header-home-overlay .star-search-wrapper.is-open {
+    background: transparent;
+  }
+
+  .star-header-home-overlay .star-search {
+    background: rgba(0, 0, 0, 0.42);
+  }
+}
+
+/* =========================================================
+   HOME STICKY HEADER
+========================================================= */
+
+.star-header.star-header-home-overlay.is-sticky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  background: rgba(8, 8, 8, 0.94);
+  border-bottom-color: rgba(255, 255, 255, 0.10);
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-header.star-header-home-overlay {
+    transition: none;
+  }
+}
+/* Profile Avatar Image */
+.star-profile-btn-image,
+.star-profile-large-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Profile Avatar Initial Fallback */
+.star-profile-btn-initial,
+.star-profile-large-initial {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* =========================================================
+   STAR STUDIO — MONOCHROME PREMIUM HEADER REFINEMENT
+   Keeps the existing layout, search and responsive behavior.
+========================================================= */
+
+.star-brand {
+  gap: 9px;
+}
+
+.star-brand-mark {
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: var(--text-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.star-brand-star {
+  color: var(--surface-color);
+  font-size: 22px;
+  letter-spacing: 1.5px;
+  text-shadow: none;
+  transform: translateX(0.5px);
+}
+
+.star-brand-text {
+  color: var(--text-color);
+  letter-spacing: 1.35px;
+  font-weight: 850;
+}
+
+.star-search:focus-within,
+.star-header-home-overlay .star-search:focus-within {
+  border-color: var(--text-color);
+  box-shadow: 0 0 0 2px rgba(127, 127, 127, 0.14);
+}
+
+.star-search-btn:hover,
+.star-suggestion-heading-title svg,
+.star-suggestion-heading > button,
+.star-suggestion-item:hover .star-suggestion-icon,
+.star-suggestion-item.is-selected .star-suggestion-icon,
+.star-voice-btn:hover,
+.star-voice-btn.is-listening,
+.star-mobile-search:hover,
+.star-action-btn:hover,
+.star-profile-item:hover svg,
+.star-header-home-overlay .star-search-btn:hover,
+.star-header-home-overlay .star-voice-btn:hover,
+.star-header-home-overlay .star-action-btn:hover,
+.star-header-home-overlay .star-mobile-search:hover {
+  color: var(--text-color);
+}
+
+.star-voice-btn:hover,
+.star-voice-btn.is-listening {
+  background: var(--hover-color);
+  box-shadow: 0 0 0 3px rgba(127, 127, 127, 0.12);
+}
+
+/* Square-cornered, understated account actions. */
+.star-signin-btn,
+.star-create-btn {
+  min-height: 40px;
+  border-radius: 9px;
+  padding-left: 16px;
+  padding-right: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+}
+
+.star-signin-btn {
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-color);
+}
+
+.star-signin-btn:hover {
+  border-color: var(--text-color);
+  background: var(--hover-color);
+  color: var(--text-color);
+  box-shadow: none;
+}
+
+.star-create-btn {
+  border: 1px solid var(--text-color);
+  background: var(--text-color);
+  color: var(--surface-color);
+}
+
+.star-create-btn svg,
+.star-create-btn:hover {
+  color: var(--surface-color);
+}
+
+.star-create-btn:hover {
+  border-color: var(--text-color);
+  background: var(--secondary-text);
+  box-shadow: none;
+}
+
+.star-header-home-overlay .star-create-btn {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.24);
+  color: #ffffff;
+}
+
+.star-header-home-overlay .star-create-btn svg,
+.star-header-home-overlay .star-create-btn:hover {
+  color: #ffffff;
+}
+
+.star-header-home-overlay .star-create-btn:hover,
+.star-header-home-overlay .star-signin-btn:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.star-header-home-overlay .star-signin-btn {
+  border-radius: 9px;
+}
+
+/* Notification bell and premium notification surface. */
+.star-notification-panel {
+  width: 370px;
+  border-radius: 13px;
+  border-color: var(--border-color);
+  box-shadow: 0 22px 65px rgba(0, 0, 0, 0.22);
+}
+
+.star-notification-header {
+  min-height: 68px;
+  padding: 0 18px;
+}
+
+.star-notification-header strong {
+  font-size: 15px;
+  letter-spacing: -0.15px;
+}
+
+.star-notification-header span {
+  font-size: 11px;
+}
+
+.star-notification-empty {
+  min-height: 218px;
+  padding: 30px 24px;
+}
+
+.star-notification-empty-icon {
+  width: 54px;
+  height: 54px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-color);
+  color: var(--secondary-text);
+}
+
+.star-notification-empty strong {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.star-notification-empty p {
+  line-height: 1.65;
+}
+
+.star-notification-view-all {
+  min-height: 42px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--text-color);
+  color: var(--surface-color);
+}
+
+.star-notification-view-all:hover {
+  opacity: 0.86;
+}
+
+.star-notification-dot {
+  width: 8px;
+  height: 8px;
+  background: #e53935;
+  border: 2px solid var(--surface-color);
+}
+
+/* Monochrome avatar fallback; uploaded user photos remain untouched. */
+.star-profile-btn,
+.star-profile-large {
+  background: var(--text-color);
+  color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  box-shadow: none;
+}
+
+.star-profile-btn:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.star-profile-btn-initial,
+.star-profile-large-initial {
+  color: var(--surface-color);
+}
+
+.star-profile-panel {
+  border-radius: 13px;
+}
+
+.star-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 650px) {
+  .star-brand {
+    gap: 7px;
+  }
+
+  .star-brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .star-signin-btn,
+  .star-create-btn {
+    border-radius: 8px;
+  }
+}

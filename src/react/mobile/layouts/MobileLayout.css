@@ -1,0 +1,32 @@
+.mobile-shell {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg-color);
+  color: var(--text-color);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.mobile-page-shell {
+  padding: 0 14px calc(92px + env(safe-area-inset-bottom));
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mobile-shell-search {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg-color);
+}
+
+.mobile-shell-search .mobile-page-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  background: var(--bg-color);
+}
+
+[data-theme="dark"] .mobile-shell-search {
+  background: var(--bg-color);
+}

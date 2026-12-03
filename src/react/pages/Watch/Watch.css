@@ -1,0 +1,1560 @@
+
+/* =========================================================
+   STAR WATCH — PREMIUM VIDEO EXPERIENCE
+========================================================= */
+
+.star-watch-page {
+  --watch-accent: #8b5cf6;
+  --watch-accent-light: #a78bfa;
+  --watch-like: #34d399;
+  --watch-dislike: #fb7185;
+  --watch-card: var(--surface-color, #171923);
+  --watch-hover: var(--hover-color, #252936);
+  --watch-border: var(--border-color, rgba(255,255,255,.09));
+
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  background: var(--bg-color, #0d0f15);
+  color: var(--text-color, #f8fafc);
+  overflow-x: clip;
+}
+
+.star-watch-container {
+  width: 100%;
+  max-width: 1780px;
+  margin: 0 auto;
+  padding: 26px 30px 70px;
+}
+
+.star-watch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 30px;
+  align-items: start;
+}
+
+.star-watch-main {
+  min-width: 0;
+}
+
+/* =========================================================
+   VIDEO PLAYER
+========================================================= */
+
+.star-watch-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--watch-border);
+  border-radius: 16px;
+  box-shadow: 0 18px 55px rgba(0,0,0,.20);
+}
+
+.star-watch-player .star-video-player,
+.star-watch-player .star-video-player-video {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #000;
+}
+
+.star-watch-player .star-video-player-video {
+  object-fit: contain;
+}
+
+/* =========================================================
+   VIDEO TITLE
+========================================================= */
+
+.star-watch-title-section {
+  padding: 22px 0 17px;
+}
+
+.star-watch-title-section h1 {
+  margin: 0 0 10px;
+  font-size: clamp(21px, 2vw, 29px);
+  line-height: 1.35;
+  font-weight: 780;
+  letter-spacing: -.7px;
+  overflow-wrap: anywhere;
+}
+
+.star-watch-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  color: var(--secondary-text, #9ca3af);
+  font-size: 13px;
+}
+
+.star-watch-meta-dot {
+  opacity: .55;
+}
+
+/* =========================================================
+   CHANNEL
+========================================================= */
+
+.star-watch-channel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 17px;
+  padding: 19px 0;
+  border-top: 1px solid var(--watch-border);
+  border-bottom: 1px solid var(--watch-border);
+}
+
+.star-watch-channel {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.star-watch-avatar {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--watch-border);
+  border-radius: 50%;
+  background: var(--watch-hover);
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+
+.star-watch-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.star-watch-channel-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.star-watch-channel-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 780;
+}
+
+.star-watch-verified {
+  width: 17px;
+  height: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--watch-accent);
+  color: white;
+}
+
+.star-watch-subscriber-count {
+  color: var(--secondary-text, #9ca3af);
+  font-size: 12px;
+}
+
+.star-watch-subscribe {
+  min-height: 41px;
+  margin-left: 8px;
+  padding: 0 19px;
+  border: 1px solid var(--watch-accent);
+  border-radius: 9px;
+  background: var(--watch-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform .2s ease,
+    background .2s ease,
+    box-shadow .2s ease,
+    border-color .2s ease;
+}
+
+.star-watch-subscribe:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(139,92,246,.28);
+  background: #7c3aed;
+}
+
+.star-watch-subscribe:active {
+  transform: scale(.96);
+}
+
+.star-watch-subscribe.is-subscribed {
+  border-color: var(--watch-border);
+  background: var(--watch-hover);
+  color: var(--text-color);
+}
+
+.star-watch-subscribe.is-subscribed:hover {
+  border-color: var(--watch-dislike);
+  color: var(--watch-dislike);
+  box-shadow: none;
+}
+
+.star-watch-subscribe:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================================================
+   VIDEO ACTIONS
+========================================================= */
+
+.star-watch-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.star-watch-reaction-error {
+  flex-basis: 100%;
+  margin: 8px 0 0;
+  color: #f87171;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.star-watch-like-group {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--watch-border);
+  border-radius: 11px;
+  background: var(--watch-card);
+}
+
+.star-watch-like-group button,
+.star-watch-action-button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background .2s ease,
+    color .2s ease,
+    transform .2s ease;
+}
+
+.star-watch-like-group button:hover,
+.star-watch-action-button:hover {
+  background: var(--watch-hover);
+}
+
+.star-watch-like-group button:active,
+.star-watch-action-button:active {
+  transform: scale(.96);
+}
+
+.star-watch-like-group button.is-active {
+  background: rgba(52,211,153,.11);
+  color: var(--watch-like);
+}
+
+.star-watch-like-group button.is-active.is-dislike {
+  background: rgba(251,113,133,.11);
+  color: var(--watch-dislike);
+}
+
+.star-watch-like-group button + button {
+  border-left: 1px solid var(--watch-border);
+}
+
+.star-watch-like-group button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.star-watch-video-reaction.is-active svg {
+  animation: starWatchReactionPop .38s cubic-bezier(.2,.8,.2,1);
+}
+
+.star-watch-video-reaction.is-active span {
+  animation: starWatchCountPop .3s ease;
+}
+
+.star-watch-action-button {
+  border: 1px solid var(--watch-border);
+  border-radius: 11px;
+  background: var(--watch-card);
+}
+
+/* =========================================================
+   REACTION ANIMATIONS
+========================================================= */
+
+@keyframes starWatchReactionPop {
+  0% { transform: scale(1) rotate(0); }
+  35% { transform: scale(1.38) rotate(-9deg); }
+  65% { transform: scale(.88) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes starWatchCountPop {
+  0% { transform: translateY(3px); opacity: .5; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes starWatchCommentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes starWatchSoftPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .4; }
+}
+
+/* =========================================================
+   DESCRIPTION CARD
+========================================================= */
+
+.star-watch-description-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 20px;
+  padding: 19px 20px;
+  border: 1px solid var(--watch-border);
+  border-radius: 14px;
+  background: var(--watch-card);
+  color: var(--text-color);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+.star-watch-description-card:hover {
+  border-color: rgba(139,92,246,.55);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 25px rgba(0,0,0,.12);
+}
+
+.star-watch-description-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  font-size: 13px;
+}
+
+.star-watch-description-heading span {
+  color: var(--secondary-text, #9ca3af);
+  font-weight: 400;
+}
+
+.star-watch-description-preview {
+  display: -webkit-box;
+  width: 100%;
+  overflow: hidden;
+  color: var(--text-color);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.star-watch-see-more {
+  color: var(--watch-accent-light);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   COMMENTS SECTION
+========================================================= */
+
+.star-watch-comments {
+  margin-top: 42px;
+  padding-top: 28px;
+  border-top: 1px solid var(--watch-border);
+}
+
+.star-watch-comments-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.star-watch-section-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--watch-accent-light);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+}
+
+.star-watch-comments-heading h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.star-watch-comments-heading h2 span {
+  margin-left: 6px;
+  color: var(--secondary-text, #9ca3af);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.star-watch-comments-subtitle {
+  margin: 7px 0 0;
+  color: var(--secondary-text, #9ca3af);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.star-watch-comment-sort {
+  min-height: 39px;
+  padding: 0 13px;
+  border: 1px solid var(--watch-border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--watch-card);
+  color: var(--text-color);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color .2s ease;
+}
+
+.star-watch-comment-sort:focus {
+  border-color: var(--watch-accent);
+}
+
+/* =========================================================
+   COMMENT COMPOSER
+========================================================= */
+
+.star-watch-comment-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 30px;
+  padding: 17px;
+  border: 1px solid var(--watch-border);
+  border-radius: 15px;
+  background: var(--watch-card);
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.star-watch-comment-form:focus-within {
+  border-color: rgba(139,92,246,.6);
+  box-shadow: 0 0 0 3px rgba(139,92,246,.08);
+}
+
+.star-watch-comment-compose {
+  min-width: 0;
+  flex: 1;
+}
+
+.star-watch-comment-compose input {
+  width: 100%;
+  height: 40px;
+  padding: 0 2px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 14px;
+}
+
+.star-watch-comment-compose input::placeholder {
+  color: var(--secondary-text, #9ca3af);
+}
+
+.star-watch-comment-compose-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--watch-border);
+}
+
+.star-watch-comment-compose-footer > span {
+  color: var(--secondary-text, #9ca3af);
+  font-size: 10px;
+}
+
+.star-watch-comment-compose-footer button {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--watch-accent);
+  border-radius: 9px;
+  background: var(--watch-accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform .2s ease,
+    background .2s ease,
+    opacity .2s ease;
+}
+
+.star-watch-comment-compose-footer button:hover:not(:disabled) {
+  background: #7c3aed;
+  transform: translateY(-1px);
+}
+
+.star-watch-comment-compose-footer button:active:not(:disabled) {
+  transform: scale(.96);
+}
+
+.star-watch-comment-compose-footer button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   COMMENT LIST AND CARDS
+========================================================= */
+
+.star-watch-comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.star-watch-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--watch-card);
+  animation: starWatchCommentEnter .3s ease both;
+  transition:
+    border-color .2s ease,
+    background .2s ease,
+    transform .2s ease;
+}
+
+.star-watch-comment:hover {
+  border-color: var(--watch-border);
+  background: var(--watch-hover);
+}
+
+.star-watch-comment-content {
+  min-width: 0;
+  flex: 1;
+  padding: 1px 0 0;
+}
+
+.star-watch-comment-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.star-watch-comment-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.star-watch-comment-name span {
+  color: var(--secondary-text, #9ca3af);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.star-watch-comment-content > p,
+.star-watch-reply p {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Comment menu */
+
+.star-watch-comment-menu-wrap {
+  position: relative;
+}
+
+.star-watch-comment-menu-button {
+  width: 33px;
+  height: 33px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--secondary-text, #9ca3af);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.star-watch-comment-menu-button:hover {
+  background: rgba(139,92,246,.12);
+  color: var(--text-color);
+}
+
+.star-watch-comment-menu {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  z-index: 20;
+  min-width: 165px;
+  padding: 6px;
+  border: 1px solid var(--watch-border);
+  border-radius: 12px;
+  background: var(--watch-card);
+  box-shadow: 0 14px 40px rgba(0,0,0,.3);
+  animation: starWatchModalIn .16s ease;
+}
+
+.star-watch-comment-menu button {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 11px;
+  border-radius: 8px;
+  color: var(--text-color);
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.star-watch-comment-menu button:hover {
+  background: var(--watch-hover);
+}
+
+/* =========================================================
+   COMMENT REACTIONS
+========================================================= */
+
+.star-watch-comment-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.star-watch-comment-actions button {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--secondary-text, #9ca3af);
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease,
+    transform .18s ease;
+}
+
+.star-watch-comment-actions button:hover {
+  border-color: var(--watch-border);
+  background: var(--watch-card);
+  color: var(--text-color);
+}
+
+.star-watch-comment-actions button:active {
+  transform: scale(.91);
+}
+
+.star-watch-comment-actions button.is-active {
+  border-color: rgba(52,211,153,.15);
+  background: rgba(52,211,153,.10);
+  color: var(--watch-like);
+}
+
+.star-watch-comment-actions button.is-active.is-dislike {
+  border-color: rgba(251,113,133,.15);
+  background: rgba(251,113,133,.10);
+  color: var(--watch-dislike);
+}
+
+.star-watch-comment-actions button.is-active svg {
+  animation: starWatchReactionPop .38s cubic-bezier(.2,.8,.2,1);
+}
+
+.star-watch-comment-actions button:disabled {
+  opacity: .45;
+  cursor: wait;
+}
+
+.star-watch-comment-actions .star-watch-reply-action {
+  padding: 0 12px;
+  color: var(--watch-accent-light);
+  font-weight: 800;
+}
+
+/* =========================================================
+   EDIT COMMENT AND REPLY
+========================================================= */
+
+.star-watch-comment-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 7px;
+}
+
+.star-watch-comment-edit-form input,
+.star-watch-reply-form input {
+  min-width: 0;
+  min-height: 43px;
+  padding: 0 13px;
+  border: 1px solid var(--watch-border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-size: 13px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.star-watch-comment-edit-form input:focus,
+.star-watch-reply-form input:focus {
+  border-color: var(--watch-accent);
+  box-shadow: 0 0 0 3px rgba(139,92,246,.08);
+}
+
+.star-watch-comment-edit-form > div {
+  display: flex;
+  gap: 8px;
+}
+
+.star-watch-comment-edit-form button,
+.star-watch-reply-form button {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--watch-border);
+  border-radius: 9px;
+  background: var(--watch-hover);
+  color: var(--text-color);
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.star-watch-comment-edit-form button:hover,
+.star-watch-reply-form button:hover {
+  transform: translateY(-1px);
+}
+
+.star-watch-comment-edit-form button[type="submit"],
+.star-watch-reply-form button[type="submit"] {
+  border-color: var(--watch-accent);
+  background: var(--watch-accent);
+  color: #fff;
+}
+
+.star-watch-comment-edit-form button:disabled,
+.star-watch-reply-form button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.star-watch-reply-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.star-watch-reply-form input {
+  flex: 1;
+}
+
+/* Replies */
+
+.star-watch-replies {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 15px 0 2px 16px;
+  border-left: 2px solid rgba(139,92,246,.35);
+}
+
+.star-watch-reply {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px;
+  border: 1px solid var(--watch-border);
+  border-radius: 11px;
+  background: rgba(139,92,246,.035);
+}
+
+.star-watch-reply > div:last-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.star-watch-reply-avatar {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+  font-size: 12px;
+}
+
+/* =========================================================
+   EMPTY AND LOADING COMMENTS
+========================================================= */
+
+.star-watch-comments-empty {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 18px;
+  border: 1px dashed var(--watch-border);
+  border-radius: 15px;
+  background: var(--watch-card);
+  text-align: center;
+}
+
+.star-watch-comments-empty-icon {
+  width: 49px;
+  height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  border: 1px solid var(--watch-border);
+  border-radius: 50%;
+  background: var(--watch-hover);
+  color: var(--watch-accent-light);
+}
+
+.star-watch-comments-empty strong {
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.star-watch-comments-empty p {
+  max-width: 300px;
+  margin: 0;
+  color: var(--secondary-text, #9ca3af);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.star-watch-comments-empty button {
+  margin-top: 13px;
+  padding: 9px 15px;
+  border: 1px solid var(--watch-border);
+  border-radius: 9px;
+  background: var(--watch-hover);
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.star-watch-loading-dot {
+  width: 25px;
+  height: 25px;
+  margin-bottom: 14px;
+  border: 3px solid var(--watch-border);
+  border-top-color: var(--watch-accent);
+  border-radius: 50%;
+  animation: starWatchSpin .8s linear infinite;
+}
+
+@keyframes starWatchSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   MORE VIDEOS SIDEBAR
+========================================================= */
+
+.star-watch-sidebar {
+  min-width: 0;
+  position: sticky;
+  top: 82px;
+  max-height: calc(100vh - 105px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 5px 12px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--watch-border) transparent;
+  overscroll-behavior: contain;
+}
+
+.star-watch-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.star-watch-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.star-watch-sidebar::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: var(--watch-border);
+}
+
+.star-watch-sidebar-heading {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 4px 0 14px;
+  background: var(--bg-color);
+}
+
+.star-watch-sidebar-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 850;
+  letter-spacing: -.35px;
+}
+
+.star-watch-sidebar-heading > span {
+  color: var(--secondary-text, #9ca3af);
+  font-size: 11px;
+}
+
+.star-watch-recommendations {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.star-watch-recommendation {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 7px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-color);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    transform .2s ease;
+}
+
+.star-watch-recommendation:hover {
+  border-color: var(--watch-border);
+  background: var(--watch-card);
+  transform: translateY(-2px);
+}
+
+.star-watch-recommendation:hover
+.star-watch-recommendation-info strong {
+  color: var(--watch-accent-light);
+}
+
+.star-watch-recommendation-thumb {
+  width: 126px;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--watch-border);
+  border-radius: 9px;
+  background: var(--watch-hover);
+}
+
+.star-watch-recommendation-thumb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+.star-watch-recommendation:hover
+.star-watch-recommendation-thumb img {
+  transform: scale(1.07);
+}
+
+.star-watch-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--watch-hover);
+  color: var(--secondary-text, #9ca3af);
+}
+
+.star-watch-duration {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: rgba(0,0,0,.86);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.star-watch-recommendation-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.star-watch-recommendation-info strong {
+  display: -webkit-box;
+  width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  transition: color .2s ease;
+}
+
+.star-watch-recommendation-info > span {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  color: var(--secondary-text, #9ca3af);
+  font-size: 10px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.star-watch-recommendations-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 30px 16px;
+  border: 1px dashed var(--watch-border);
+  border-radius: 13px;
+  text-align: center;
+}
+
+.star-watch-empty-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--watch-border);
+  border-radius: 50%;
+  background: var(--watch-hover);
+  color: var(--watch-accent-light);
+}
+
+.star-watch-recommendations-empty strong {
+  font-size: 13px;
+}
+
+.star-watch-recommendations-empty p {
+  margin: 0;
+  color: var(--secondary-text, #9ca3af);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   DESCRIPTION MODAL
+========================================================= */
+
+.star-watch-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(0,0,0,.70);
+  backdrop-filter: blur(9px);
+  animation: starWatchBackdropIn .2s ease;
+}
+
+.star-watch-description-modal {
+  width: min(100%, 640px);
+  max-height: min(82vh, 720px);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 29px;
+  border: 1px solid var(--watch-border);
+  border-radius: 19px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  box-shadow: 0 28px 90px rgba(0,0,0,.42);
+  animation: starWatchModalIn .22s ease;
+}
+
+.star-watch-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.star-watch-modal-eyebrow {
+  color: var(--watch-accent-light);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.6px;
+}
+
+.star-watch-description-modal h2 {
+  margin: 8px 0 0;
+  font-size: 24px;
+  font-weight: 850;
+  letter-spacing: -.6px;
+}
+
+.star-watch-modal-header button {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--watch-border);
+  border-radius: 50%;
+  background: var(--watch-card);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.star-watch-modal-header button:hover {
+  background: var(--watch-hover);
+  transform: rotate(90deg);
+}
+
+.star-watch-modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+  color: var(--secondary-text, #9ca3af);
+  font-size: 12px;
+}
+
+.star-watch-description-modal h3 {
+  margin: 19px 0 14px;
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.star-watch-modal-description {
+  min-height: 100px;
+  padding: 18px;
+  border: 1px solid var(--watch-border);
+  border-radius: 12px;
+  background: var(--watch-card);
+  color: var(--text-color);
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.star-watch-modal-creator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 21px;
+  padding-top: 18px;
+  border-top: 1px solid var(--watch-border);
+}
+
+.star-watch-modal-creator > div:last-child {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.star-watch-modal-creator strong {
+  font-size: 13px;
+}
+
+.star-watch-modal-creator span {
+  color: var(--secondary-text, #9ca3af);
+  font-size: 11px;
+}
+
+@keyframes starWatchBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes starWatchModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   EMPTY PAGE
+========================================================= */
+
+.star-watch-empty {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color);
+  text-align: center;
+}
+
+.star-watch-primary-button {
+  min-height: 41px;
+  padding: 0 17px;
+  border: 1px solid var(--watch-accent);
+  border-radius: 9px;
+  background: var(--watch-accent);
+  color: #fff;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 1200px) {
+  .star-watch-layout {
+    grid-template-columns: minmax(0, 1fr) 295px;
+    gap: 21px;
+  }
+
+  .star-watch-recommendation {
+    grid-template-columns: 108px minmax(0, 1fr);
+  }
+
+  .star-watch-recommendation-thumb {
+    width: 108px;
+  }
+
+  .star-watch-channel-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .star-watch-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .star-watch-container {
+    padding: 20px 20px 50px;
+  }
+
+  .star-watch-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .star-watch-sidebar {
+    position: static;
+    max-height: 450px;
+    margin-top: 17px;
+    padding: 19px 5px 12px 0;
+    overflow-y: auto;
+    border-top: 1px solid var(--watch-border);
+  }
+
+  .star-watch-recommendations {
+    gap: 13px;
+  }
+
+  .star-watch-recommendation {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+
+  .star-watch-recommendation-thumb {
+    width: 140px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — SMALL MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .star-watch-container {
+    padding: 12px 12px 40px;
+  }
+
+  .star-watch-player {
+    border-radius: 9px;
+  }
+
+  .star-watch-title-section {
+    padding: 16px 0 13px;
+  }
+
+  .star-watch-title-section h1 {
+    font-size: 19px;
+    letter-spacing: -.35px;
+  }
+
+  .star-watch-channel {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .star-watch-avatar {
+    width: 41px;
+    height: 41px;
+    flex-basis: 41px;
+  }
+
+  .star-watch-subscribe {
+    margin-left: 51px;
+    min-height: 38px;
+  }
+
+  .star-watch-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .star-watch-like-group {
+    grid-column: span 2;
+  }
+
+  .star-watch-like-group button {
+    flex: 1;
+    padding: 0 9px;
+  }
+
+  .star-watch-action-button {
+    width: 100%;
+  }
+
+  .star-watch-description-card {
+    padding: 15px;
+  }
+
+  .star-watch-comments {
+    margin-top: 30px;
+    padding-top: 21px;
+  }
+
+  .star-watch-comments-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 19px;
+  }
+
+  .star-watch-comments-heading h2 {
+    font-size: 20px;
+  }
+
+  .star-watch-comment-sort {
+    width: 100%;
+  }
+
+  .star-watch-comment-form {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .star-watch-comment-form > .star-watch-avatar {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .star-watch-comment-compose input {
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .star-watch-comment-compose-footer button {
+    min-height: 33px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+
+  .star-watch-comment {
+    gap: 9px;
+    padding: 12px;
+    border-radius: 11px;
+  }
+
+  .star-watch-comment > .star-watch-avatar {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .star-watch-comment-name {
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .star-watch-comment-content > p,
+  .star-watch-reply p {
+    font-size: 12px;
+  }
+
+  .star-watch-replies {
+    padding-left: 9px;
+  }
+
+  .star-watch-reply {
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .star-watch-reply-avatar {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+
+  .star-watch-recommendation {
+    grid-template-columns: minmax(115px, 42%) minmax(0, 1fr);
+    gap: 9px;
+    padding: 5px;
+  }
+
+  .star-watch-recommendation-thumb {
+    width: 100%;
+  }
+
+  .star-watch-sidebar {
+    max-height: 400px;
+  }
+
+  .star-watch-description-modal {
+    max-height: 86vh;
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .star-watch-description-modal h2 {
+    font-size: 21px;
+  }
+
+  .star-watch-modal-description {
+    padding: 14px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.star-watch-page button:focus-visible,
+.star-watch-page input:focus-visible,
+.star-watch-page select:focus-visible {
+  outline: 2px solid var(--watch-accent-light);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-watch-page *,
+  .star-watch-page *::before,
+  .star-watch-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

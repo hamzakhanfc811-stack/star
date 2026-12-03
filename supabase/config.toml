@@ -1,0 +1,11 @@
+[functions.mux-create-upload]
+verify_jwt = false
+
+[functions.mux-webhook]
+verify_jwt = false
+
+[functions.admin-management]
+verify_jwt = true
+
+[functions.user-moderation]
+verify_jwt = true
